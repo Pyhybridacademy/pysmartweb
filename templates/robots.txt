@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /accounts/login/
+Disallow: /accounts/register/
+Disallow: /accounts/dashboard/
+Disallow: /accounts/profile/
+Disallow: /payments/
+
+Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

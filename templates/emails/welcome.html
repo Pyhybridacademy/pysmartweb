@@ -1,0 +1,15 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<h2 class="email-title">Welcome to PySmartAcademy!</h2>
+<div class="email-content">
+    <p>Hi {{ user.first_name|default:user.username }},</p>
+    <p>Thank you for joining PySmartAcademy! We're excited to have you as part of our learning community.</p>
+    <p>Start your coding journey today by exploring our courses in Django, Python, and TailwindCSS.</p>
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="{{ site_url }}/courses/" class="email-button">Browse Courses</a>
+    </p>
+    <p>If you have any questions, feel free to reach out to our support team.</p>
+    <p>Happy learning!<br>The PySmartAcademy Team</p>
+</div>
+{% endblock %}

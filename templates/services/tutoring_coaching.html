@@ -1,0 +1,338 @@
+<!-- services/templates/services/tutoring_coaching.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative primary-gradient pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white animate-fade-in-up">
+            <div class="inline-block mb-6">
+                <span class="bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-6 py-2 text-white text-sm font-semibold">
+                    👨‍🏫 PERSONAL COACHING
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-display font-bold mb-6">
+                Tutoring & <span class="text-gradient-light">Coaching</span>
+            </h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+                Personalized 1-on-1 coaching to accelerate your web development journey. Master Django, React, and modern web technologies with expert guidance.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details -->
+<section class="relative bg-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in-up">
+                <h2 class="text-4xl font-display font-bold text-dark mb-6">Personalized Learning Experience</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                    Whether you're a beginner starting your coding journey or an experienced developer looking to level up, our personalized coaching sessions are tailored to your specific goals and learning style.
+                </p>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-blue-500 mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-1">1-on-1 Personalized Sessions</h4>
+                            <p class="text-gray-600">Get undivided attention and customized lesson plans.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-blue-500 mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-1">Project-Based Learning</h4>
+                            <p class="text-gray-600">Learn by building real-world projects from scratch.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-blue-500 mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-1">Career Guidance & Code Reviews</h4>
+                            <p class="text-gray-600">Get expert feedback and career advice from industry professionals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
+                    <h3 class="text-2xl font-display font-bold text-dark mb-6">What You'll Learn</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                            <svg class="w-6 h-6 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                            <span class="font-medium text-dark">Python & Django</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                            <svg class="w-6 h-6 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                            </svg>
+                            <span class="font-medium text-dark">React & Frontend</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                            <svg class="w-6 h-6 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="font-medium text-dark">API Development</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                            <svg class="w-6 h-6 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                            </svg>
+                            <span class="font-medium text-dark">Deployment</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                            <svg class="w-6 h-6 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span class="font-medium text-dark">Security</span>
+                        </div>
+                        <div class="flex items-center p-3 bg-blue-50 rounded-xl">
+                            <svg class="w-6 h-6 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            <span class="font-medium text-dark">Database Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Coaching Plans -->
+<section class="relative bg-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-display font-bold text-dark mb-6">Coaching Plans</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Flexible plans designed to fit your schedule and learning goals.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Beginner Plan -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 hover-lift">
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Beginner Track</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-blue-500">$49</span>
+                    <span class="text-gray-500">/hour</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Python & Django Fundamentals
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        HTML, CSS, JavaScript Basics
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Basic Project Building
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Career Path Guidance
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=Beginner Coaching Inquiry" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 border-2 border-blue-500 text-blue-500 font-semibold rounded-2xl hover:bg-blue-500 hover:text-white transition-all duration-300">
+                    Start Learning
+                </a>
+            </div>
+            
+            <!-- Intermediate Plan -->
+            <div class="bg-white rounded-3xl border-2 border-blue-500 p-8 hover-lift relative">
+                <div class="absolute top-0 right-0 bg-blue-500 text-white px-4 py-2 rounded-bl-2xl rounded-tr-2xl text-sm font-semibold">
+                    Most Popular
+                </div>
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Intermediate Track</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-blue-500">$69</span>
+                    <span class="text-gray-500">/hour</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Advanced Django Concepts
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        React & Modern Frontend
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        REST API Development
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Database Design & Optimization
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Project Architecture
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=Intermediate Coaching Inquiry" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 bg-blue-500 text-white font-semibold rounded-2xl hover:scale-105 transition-all duration-300">
+                    Start Learning
+                </a>
+            </div>
+            
+            <!-- Advanced Plan -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 hover-lift">
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Advanced Track</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-blue-500">$89</span>
+                    <span class="text-gray-500">/hour</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        System Architecture
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Performance Optimization
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Advanced Security
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Microservices & DevOps
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Team Leadership Skills
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=Advanced Coaching Inquiry" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 border-2 border-blue-500 text-blue-500 font-semibold rounded-2xl hover:bg-blue-500 hover:text-white transition-all duration-300">
+                    Start Learning
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Success Stories -->
+<section class="relative bg-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-display font-bold text-dark mb-6">Student Success Stories</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                See what our students have achieved with personalized coaching.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white rounded-3xl p-6 border border-gray-200">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold mr-4">
+                        AS
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark">Alex Smith</h4>
+                        <p class="text-gray-500 text-sm">Junior Developer</p>
+                    </div>
+                </div>
+                <p class="text-gray-600">
+                    "The personalized coaching helped me land my first developer job in just 3 months. The project-based approach was exactly what I needed!"
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-6 border border-gray-200">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold mr-4">
+                        MJ
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark">Maria Johnson</h4>
+                        <p class="text-gray-500 text-sm">Full Stack Developer</p>
+                    </div>
+                </div>
+                <p class="text-gray-600">
+                    "Advanced coaching took my skills to the next level. I now lead a team of developers and handle complex architecture decisions confidently."
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-6 border border-gray-200">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold mr-4">
+                        DK
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark">David Kim</h4>
+                        <p class="text-gray-500 text-sm">Freelance Developer</p>
+                    </div>
+                </div>
+                <p class="text-gray-600">
+                    "The career guidance and code reviews helped me transition from freelance to a senior position at a tech company. Worth every penny!"
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="relative primary-gradient py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+            Ready to Accelerate Your Learning?
+        </h2>
+        <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+            Book a free consultation session to discuss your goals and create a personalized learning plan.
+        </p>
+        <a href="mailto:brandsammie43@gmail.com?subject=Free Coaching Consultation" 
+           class="inline-flex items-center px-8 py-4 rounded-2xl bg-white text-primary font-bold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+            Book Free Consultation
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+        </a>
+    </div>
+</section>
+{% endblock %}

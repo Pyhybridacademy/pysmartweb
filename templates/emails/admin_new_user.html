@@ -1,0 +1,16 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<h2 class="email-title">New User Registration</h2>
+<div class="email-content">
+    <p>A new user has registered on PySmartAcademy:</p>
+    <div style="background-color: #f9f9f9; padding: 20px; border-radius: 6px; margin: 20px 0;">
+        <p style="margin: 5px 0;"><strong>Username:</strong> {{ user.username }}</p>
+        <p style="margin: 5px 0;"><strong>Email:</strong> {{ user.email }}</p>
+        <p style="margin: 5px 0;"><strong>Date Joined:</strong> {{ user.date_joined|date:"F d, Y H:i" }}</p>
+    </div>
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="{{ site_url }}/admin/auth/user/{{ user.id }}/change/" class="email-button">View User</a>
+    </p>
+</div>
+{% endblock %}

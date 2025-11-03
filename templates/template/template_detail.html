@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ template.title }} - Django Templates | PySmartAcademy{% endblock %}
+{% block meta_description %}{{ template.description|striptags|truncatewords:30 }}{% endblock %}
+{% block keywords %}{{ template.title }}, Django template, web development, {{ template.tech_stack }}{% endblock %}
+
+{% block og_title %}{{ template.title }} - PySmartAcademy{% endblock %}
+{% block og_description %}{{ template.description|striptags|truncatewords:30 }}{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block og_image %}{% if template.thumbnail %}{{ request.scheme }}://{{ request.get_host }}{{ template.thumbnail.url }}{% else %}{{ request.scheme }}://{{ request.get_host }}/static/images/og-image.jpg{% endif %}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{ template.title }}",
+  "description": "{{ template.description|striptags }}",
+  "offers": {
+    "@type": "Offer",
+    "price": "{% if template.is_free %}0{% else %}{{ template.price }}{% endif %}",
+    "priceCurrency": "NGN"
+  },
+  "brand": {
+    "@type": "Brand",
+    "name": "PySmartAcademy"
+  }
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="bg-white min-h-screen py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="bg-light rounded-2xl overflow-hidden border border-gray-200 mb-8">
+                    {% if template.thumbnail %}
+                        <img src="{{ template.thumbnail.url }}" alt="{{ template.title }}" class="w-full h-96 object-cover">
+                    {% else %}
+                        <div class="w-full h-96 primary-gradient flex items-center justify-center">
+                            <span class="text-white text-9xl font-display font-bold">{{ template.title|slice:":1" }}</span>
+                        </div>
+                    {% endif %}
+                </div>
+
+                {% if template.demo_video_url and template.get_youtube_embed_url %}
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200 mb-8 shadow-lg">
+                        <h2 class="text-3xl font-display font-bold text-dark mb-6">Demo Video</h2>
+                        <div class="aspect-video rounded-xl overflow-hidden shadow-md">
+                            <iframe 
+                                src="{{ template.get_youtube_embed_url }}" 
+                                class="w-full h-full"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div class="bg-white rounded-2xl p-8 border border-gray-200 mb-8 shadow-lg">
+                    <h2 class="text-3xl font-display font-bold text-dark mb-6">About This Template</h2>
+                    <div class="prose max-w-none text-gray-600 leading-relaxed">
+                        {{ template.description|safe }}
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 border border-gray-200 mb-8 shadow-lg">
+                    <h2 class="text-3xl font-display font-bold text-dark mb-6">Features</h2>
+                    <div class="prose max-w-none text-gray-600 leading-relaxed">
+                        {{ template.features|safe }}
+                    </div>
+                </div>
+
+                {% if user_has_access %}
+                    <div class="bg-green-50 rounded-2xl p-8 border border-green-200 mb-8">
+                        <div class="flex items-center gap-3 mb-6">
+                            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <h2 class="text-3xl font-display font-bold text-dark">Hosting Instructions</h2>
+                        </div>
+                        <div class="prose max-w-none text-gray-600 leading-relaxed">
+                            {{ template.hosting_instructions|safe }}
+                        </div>
+                    </div>
+
+                    <div class="secondary-gradient rounded-2xl p-8 text-center shadow-lg">
+                        <h3 class="text-3xl font-display font-bold text-dark mb-4">Ready to Download?</h3>
+                        <p class="text-gray-700 mb-6 text-lg">Click the button below to download your template</p>
+                        <a href="{{ template.download_link }}" target="_blank" class="inline-block primary-gradient text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-accent transition-all shadow-xl">
+                            Download Template
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-lg sticky top-6">
+                    {% if template.thumbnail %}
+                    <img src="{{ template.thumbnail.url }}" alt="{{ template.title }}" class="w-full rounded-lg mb-6 shadow-md">
+                    {% endif %}
+
+                    <div class="text-center mb-6">
+                        <div class="text-4xl font-display font-bold text-primary mb-2">
+                            {% if template.is_free %}
+                            FREE
+                            {% else %}
+                            ₦{{ template.price|floatformat:0 }}
+                            {% endif %}
+                        </div>
+                        <p class="text-gray-500 text-sm">One-time payment</p>
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        {% if has_access %}
+                            {% if template.download_link %}
+                                <a href="{{ template.download_link }}" 
+                                   rel="noopener noreferrer"
+                                   target="_blank"
+                                   class="block w-full py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-center transition-colors mb-4 shadow-md">
+                                    <svg class="w-5 h-5 inline-block mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                    </svg>
+                                    Download Template
+                                </a>
+                            {% else %}
+                                <div class="block w-full py-3 bg-gray-200 text-gray-500 font-bold rounded-lg text-center mb-4">
+                                    Download link not available
+                                </div>
+                            {% endif %}
+                            <p class="text-green-600 text-center text-sm font-semibold">✓ You own this template</p>
+                        {% else %}
+                            <a href="{% url 'template:initiate_payment' template.slug %}" 
+                               class="block w-full py-3 secondary-gradient text-dark hover:bg-secondary font-bold rounded-lg text-center transition-colors mb-4 shadow-md">
+                                {% if template.is_free %}
+                                Get Template Free
+                                {% else %}
+                                Purchase Template
+                                {% endif %}
+                            </a>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'accounts:login' %}?next={{ request.path }}" 
+                           class="block w-full py-3 secondary-gradient text-dark hover:bg-secondary font-bold rounded-lg text-center transition-colors mb-4 shadow-md">
+                            Login to Purchase
+                        </a>
+                    {% endif %}
+
+                    <div class="border-t border-gray-200 pt-4 mt-4">
+                        <h3 class="text-dark font-bold mb-3">What's Included:</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm">
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Complete source code
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Hosting instructions
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Video demo & walkthrough
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-primary mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                Lifetime access
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<h2 class="email-title">New Course Purchase</h2>
+<div class="email-content">
+    <p>A new course purchase has been made:</p>
+    <div style="background-color: #f9f9f9; padding: 20px; border-radius: 6px; margin: 20px 0;">
+        <p style="margin: 5px 0;"><strong>User:</strong> {{ purchase.user.username }} ({{ purchase.user.email }})</p>
+        <p style="margin: 5px 0;"><strong>Course:</strong> {{ purchase.course.title }}</p>
+        <p style="margin: 5px 0;"><strong>Amount:</strong> ₦{{ purchase.amount }}</p>
+        <p style="margin: 5px 0;"><strong>Date:</strong> {{ purchase.created_at|date:"F d, Y H:i" }}</p>
+        <p style="margin: 5px 0;"><strong>Reference:</strong> {{ purchase.reference }}</p>
+    </div>
+    <p style="text-align: center; margin: 30px 0;">
+        <a href="{{ site_url }}/admin/payments/purchase/{{ purchase.id }}/change/" class="email-button">View Purchase</a>
+    </p>
+</div>
+{% endblock %}

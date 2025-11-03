@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Failed - PySmartAcademy{% endblock %}
+{% block meta_description %}Your payment for {{ purchase.template.title }} could not be processed. Please try again.{% endblock %}
+
+{% block content %}
+<div class="bg-light min-h-screen py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl p-12 border border-red-500 text-center shadow-2xl">
+            <div class="bg-red-500/20 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border border-red-500/30">
+                <svg class="w-12 h-12 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </div>
+            
+            <h1 class="text-4xl font-display font-bold text-dark mb-4">Payment Failed</h1>
+            <p class="text-xl text-gray-600 mb-8">Unfortunately, your payment could not be processed</p>
+            
+            <div class="bg-light rounded-xl p-6 mb-8 border border-gray-200">
+                <p class="text-gray-600">Reference: <span class="text-dark font-mono text-sm">{{ purchase.reference }}</span></p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'template:initiate_payment' purchase.template.slug %}" class="secondary-gradient text-dark px-8 py-4 rounded-xl font-bold hover:bg-secondary transition-all shadow-lg">
+                    Try Again
+                </a>
+                <a href="{% url 'template:template_detail' purchase.template.slug %}" class="bg-gray-800 text-white px-8 py-4 rounded-xl font-bold hover:bg-gray-700 transition-all">
+                    Back to Template
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

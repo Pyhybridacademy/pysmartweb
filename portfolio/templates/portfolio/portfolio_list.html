@@ -1,0 +1,177 @@
+<!-- portfolio/templates/portfolio/portfolio_list.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Portfolio - PySmartAcademy Web Development Projects{% endblock %}
+{% block description %}Explore our portfolio of professional web development projects. See our custom Django solutions, e-commerce platforms, and responsive web applications.{% endblock %}
+{% block keywords %}portfolio, web development projects, Django projects, custom websites, PySmartAcademy work{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-light pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center animate-fade-in-up">
+            <div class="inline-block mb-6">
+                <span class="bg-primary/10 border border-primary/30 rounded-full px-6 py-2 text-primary text-sm font-semibold">
+                    🎯 OUR WORK
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-display font-bold text-dark mb-6">
+                Our <span class="text-gradient">Portfolio</span>
+            </h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
+                A showcase of our latest web development projects and custom solutions that drive business growth and digital transformation.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Grid Section -->
+<section class="relative bg-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {% if portfolios %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for portfolio in portfolios %}
+            <div class="group card-shine bg-white rounded-3xl overflow-hidden border border-gray-200 hover:border-primary transition-all duration-500 hover-lift">
+                <!-- Thumbnail -->
+                <div class="relative h-56 overflow-hidden">
+                    {% if portfolio.thumbnail %}
+                    <img src="{{ portfolio.thumbnail.url }}" 
+                         alt="{{ portfolio.title }}" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    {% else %}
+                    <!-- Fallback gradient background -->
+                    <div class="w-full h-full bg-gradient-to-br 
+                        {% cycle 'from-primary to-accent' 'from-blue-500 to-cyan-500' 'from-purple-500 to-pink-500' %} 
+                        flex items-center justify-center">
+                        <svg class="w-20 h-20 text-white opacity-80 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <span class="text-white font-semibold">View Project →</span>
+                    </div>
+
+                    <!-- Client Badge -->
+                    {% if portfolio.client %}
+                    <div class="absolute top-4 left-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/90 text-dark backdrop-blur-sm">
+                            {{ portfolio.client }}
+                        </span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Content -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-display font-bold text-dark mb-3 group-hover:text-gradient transition-all">
+                        {{ portfolio.title }}
+                    </h3>
+                    
+                    <div class="prose prose-sm mb-6 leading-relaxed text-gray-600">
+                        {{ portfolio.description|safe|truncatewords:25 }}
+                    </div>
+                    
+                    <!-- Tech Stack -->
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        {% for tag in portfolio.tags_list|slice:":3" %}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/30">
+                            {{ tag }}
+                        </span>
+                        {% endfor %}
+                        {% if portfolio.tags_list|length > 3 %}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-200">
+                            +{{ portfolio.tags_list|length|add:"-3" }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Project Links -->
+                    <div class="flex justify-between items-center">
+                        {% if portfolio.project_url %}
+                        <a href="{{ portfolio.project_url }}" 
+                           target="_blank" 
+                           class="inline-flex items-center text-primary font-semibold hover:text-accent transition-colors text-sm group/link">
+                            Live Demo
+                            <svg class="w-4 h-4 ml-1 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                            </svg>
+                        </a>
+                        {% endif %}
+                        
+                        <a href="{% url 'portfolio:portfolio_detail' portfolio.slug %}" 
+                           class="inline-flex items-center text-primary font-semibold hover:text-accent transition-colors group/link">
+                            View Details
+                            <svg class="w-4 h-4 ml-1 transform group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-20 animate-fade-in">
+            <div class="bg-white rounded-3xl p-12 border-2 border-dashed border-gray-300 max-w-md mx-auto">
+                <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">No Portfolio Items Yet</h3>
+                <p class="text-gray-500 mb-6">We're working on some amazing projects. Check back soon!</p>
+                <a href="{% url 'core:home' %}" class="inline-flex items-center px-6 py-3 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition-all duration-300 hover:scale-105">
+                    Return Home
+                </a>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Load More Button (if pagination needed) -->
+        {% if page_obj.has_next %}
+        <div class="text-center mt-16">
+            <a href="?page={{ page_obj.next_page_number }}" 
+               class="inline-flex items-center px-8 py-4 rounded-2xl bg-transparent border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all duration-300 hover:scale-105">
+                Load More Projects
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="relative bg-white py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="bg-light rounded-3xl p-12 animate-fade-in-up">
+            <h2 class="text-4xl md:text-5xl font-display font-bold text-dark mb-6">
+                Ready to Start Your Project?
+            </h2>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Let's work together to bring your vision to life with custom web solutions that drive results.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="mailto:brandsammie43@gmail.com" 
+                   class="inline-flex items-center px-8 py-4 rounded-2xl primary-gradient text-white font-bold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                    Get In Touch
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </a>
+                <a href="{% url 'core:home' %}#services" 
+                   class="inline-flex items-center px-8 py-4 rounded-2xl bg-transparent border-2 border-primary text-primary font-bold hover:bg-primary hover:text-white transition-all duration-300 hover:scale-105">
+                    Our Services
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

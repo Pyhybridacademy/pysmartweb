@@ -1,0 +1,271 @@
+<!-- services/templates/services/custom_development.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative primary-gradient pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white animate-fade-in-up">
+            <div class="inline-block mb-6">
+                <span class="bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-6 py-2 text-white text-sm font-semibold">
+                    💻 CUSTOM DEVELOPMENT
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-display font-bold mb-6">
+                Custom Website <span class="text-gradient-light">Development</span>
+            </h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+                Bespoke web solutions built to your exact specifications. Scalable, secure, and performance-optimized websites that drive results.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Service Details -->
+<section class="relative bg-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in-up">
+                <h2 class="text-4xl font-display font-bold text-dark mb-6">Tailored Web Solutions</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                    We create custom websites that perfectly match your business needs. Whether you need a simple landing page, a complex web application, or an e-commerce platform, we've got you covered.
+                </p>
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-primary mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-1">Custom Design & Development</h4>
+                            <p class="text-gray-600">Unique designs that reflect your brand identity and business goals.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-primary mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-1">Responsive & Mobile-First</h4>
+                            <p class="text-gray-600">Websites that look great and work perfectly on all devices.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <svg class="w-6 h-6 text-primary mt-1 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-dark mb-1">SEO Optimized</h4>
+                            <p class="text-gray-600">Built with search engine optimization best practices from day one.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
+                    <h3 class="text-2xl font-display font-bold text-dark mb-6">Development Process</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 primary-gradient rounded-full flex items-center justify-center text-white font-bold text-sm mr-4 mt-1">1</div>
+                            <div>
+                                <h4 class="font-semibold text-dark mb-1">Discovery & Planning</h4>
+                                <p class="text-gray-600 text-sm">We understand your requirements and create a detailed project plan.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 primary-gradient rounded-full flex items-center justify-center text-white font-bold text-sm mr-4 mt-1">2</div>
+                            <div>
+                                <h4 class="font-semibold text-dark mb-1">Design & Prototyping</h4>
+                                <p class="text-gray-600 text-sm">Create wireframes and designs for your approval.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 primary-gradient rounded-full flex items-center justify-center text-white font-bold text-sm mr-4 mt-1">3</div>
+                            <div>
+                                <h4 class="font-semibold text-dark mb-1">Development</h4>
+                                <p class="text-gray-600 text-sm">Build your website using modern technologies and best practices.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 primary-gradient rounded-full flex items-center justify-center text-white font-bold text-sm mr-4 mt-1">4</div>
+                            <div>
+                                <h4 class="font-semibold text-dark mb-1">Testing & Launch</h4>
+                                <p class="text-gray-600 text-sm">Thorough testing and smooth deployment to production.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="relative bg-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-display font-bold text-dark mb-6">Pricing Plans</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Choose the plan that best fits your needs and budget.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Basic Plan -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 hover-lift">
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Starter Website</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-primary">$499</span>
+                    <span class="text-gray-500">one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        5-10 Page Website
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Responsive Design
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Basic SEO Setup
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        2 Weeks Delivery
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=Starter Website Inquiry" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-2xl hover:bg-primary hover:text-white transition-all duration-300">
+                    Get Started
+                </a>
+            </div>
+            
+            <!-- Professional Plan -->
+            <div class="bg-white rounded-3xl border-2 border-primary p-8 hover-lift relative">
+                <div class="absolute top-0 right-0 bg-primary text-white px-4 py-2 rounded-bl-2xl rounded-tr-2xl text-sm font-semibold">
+                    Most Popular
+                </div>
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Business Website</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-primary">$999</span>
+                    <span class="text-gray-500">one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        10-20 Page Website
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Custom Design
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Advanced SEO
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Contact Forms & Analytics
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        3-4 Weeks Delivery
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=Business Website Inquiry" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 primary-gradient text-white font-semibold rounded-2xl hover:scale-105 transition-all duration-300">
+                    Get Started
+                </a>
+            </div>
+            
+            <!-- E-commerce Plan -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 hover-lift">
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">E-commerce Website</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-primary">$1,999</span>
+                    <span class="text-gray-500">one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Full E-commerce Platform
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Payment Integration
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Inventory Management
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Admin Dashboard
+                    </li>
+                    <li class="flex items-center text-gray-600">
+                        <svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        4-6 Weeks Delivery
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=E-commerce Website Inquiry" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 border-2 border-primary text-primary font-semibold rounded-2xl hover:bg-primary hover:text-white transition-all duration-300">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="relative primary-gradient py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+            Ready to Build Your Website?
+        </h2>
+        <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+            Let's discuss your project requirements and create something amazing together.
+        </p>
+        <a href="mailto:brandsammie43@gmail.com" 
+           class="inline-flex items-center px-8 py-4 rounded-2xl bg-white text-primary font-bold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+            Start Your Project
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+        </a>
+    </div>
+</section>
+{% endblock %}

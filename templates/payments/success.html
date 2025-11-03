@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Successful - PySmartAcademy{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gold-50 to-white">
+    <div class="max-w-md w-full">
+        <div class="bg-white rounded-2xl shadow-2xl p-10 text-center border border-gray-100">
+            <div class="gold-gradient w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-gold-500/30">
+                <svg class="w-14 h-14 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+
+            <h1 class="text-4xl font-display font-bold text-gray-900 mb-4">Payment Successful!</h1>
+            <p class="text-gray-600 mb-8 text-lg">
+                Thank you for your purchase. You now have access to the course.
+            </p>
+
+            <div class="bg-gray-50 rounded-xl p-8 mb-8 text-left border border-gray-200">
+                <h2 class="font-semibold text-gray-900 mb-4">Purchase Details</h2>
+                <div class="space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Course:</span>
+                        <span class="font-semibold text-gray-900">{{ purchase.course.title }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Amount:</span>
+                        <span class="font-semibold text-gray-900">₦{{ purchase.amount }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Reference:</span>
+                        <span class="font-semibold text-gray-900 text-sm">{{ purchase.reference }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-600">Date:</span>
+                        <span class="font-semibold text-gray-900">{{ purchase.created_at|date:"M d, Y" }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <a href="{% url 'courses:course_detail' purchase.course.slug %}" class="block w-full gold-gradient text-black px-8 py-4 rounded-xl hover:gold-gradient-hover transition-all font-bold text-lg shadow-xl shadow-gold-500/30">
+                    Start Learning
+                </a>
+                <a href="{% url 'accounts:dashboard' %}" class="block w-full bg-gray-200 text-gray-700 px-8 py-4 rounded-xl hover:bg-gray-300 transition-all font-bold text-lg">
+                    Go to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

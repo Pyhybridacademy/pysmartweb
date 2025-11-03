@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - PySmartAcademy | Learning Management{% endblock %}
+{% block meta_description %}Manage your courses, templates, and learning progress. Track your web development journey with PySmartAcademy.{% endblock %}
+
+{% block content %}
+<!-- Dashboard Header -->
+<div class="bg-light border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+            <div class="flex-1">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="w-16 h-16 rounded-2xl primary-gradient flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-display font-bold text-dark">Welcome back, {{ user.first_name }}!</h1>
+                        <p class="text-gray-600">Track your learning progress and manage your resources</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex space-x-3">
+                <a href="{% url 'accounts:profile' %}" class="secondary-gradient text-dark px-6 py-3 rounded-xl font-semibold hover:bg-secondary transition-all shadow-md">
+                    Edit Profile
+                </a>
+                <a href="{% url 'courses:course_list' %}" class="primary-gradient text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent transition-all shadow-md">
+                    Browse Courses
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="bg-white border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Enrolled Courses -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover-lift">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Enrolled Courses</p>
+                        <p class="text-3xl font-display font-bold text-dark">{{ total_courses }}</p>
+                        <p class="text-green-600 text-sm font-medium flex items-center mt-1">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Active
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates Owned -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover-lift">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Templates Owned</p>
+                        <p class="text-3xl font-display font-bold text-dark">{{ total_templates }}</p>
+                        <p class="text-purple-600 text-sm font-medium flex items-center mt-1">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Ready to use
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Spent -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover-lift">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Total Investment</p>
+                        <p class="text-3xl font-display font-bold text-dark">₦{{ total_spent }}</p>
+                        <p class="text-green-600 text-sm font-medium flex items-center mt-1">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            Lifetime
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-green-50 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Hours -->
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover-lift">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Learning Progress</p>
+                        <p class="text-3xl font-display font-bold text-dark">0%</p>
+                        <p class="text-blue-600 text-sm font-medium flex items-center mt-1">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                            Just starting
+                        </p>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-orange-50 flex items-center justify-center">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Dashboard Content -->
+<div class="bg-light min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Courses & Progress -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- My Courses Section -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-2xl font-display font-bold text-dark">My Courses</h2>
+                            <a href="{% url 'courses:course_list' %}" class="text-primary hover:text-accent font-semibold text-sm flex items-center">
+                                View all
+                                <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        {% if purchases %}
+                            <div class="space-y-6">
+                                {% for purchase in purchases|slice:3 %}
+                                <div class="flex items-center space-x-4 p-4 rounded-xl border border-gray-200 hover:border-primary transition-all hover-lift">
+                                    {% if purchase.course.thumbnail %}
+                                        <img src="{{ purchase.course.thumbnail.url }}" alt="{{ purchase.course.title }}" class="w-16 h-16 rounded-xl object-cover">
+                                    {% else %}
+                                        <div class="w-16 h-16 rounded-xl primary-gradient flex items-center justify-center">
+                                            <span class="text-white font-bold text-lg">{{ purchase.course.title|slice:":1" }}</span>
+                                        </div>
+                                    {% endif %}
+                                    
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="font-semibold text-dark truncate">{{ purchase.course.title }}</h3>
+                                        <p class="text-gray-600 text-sm mt-1">{{ purchase.course.lessons.count }} lessons</p>
+                                        <div class="mt-2">
+                                            <div class="flex justify-between text-sm text-gray-500 mb-1">
+                                                <span>Progress</span>
+                                                <span>0%</span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                                <div class="bg-primary h-2 rounded-full" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <a href="{% url 'courses:course_detail' purchase.course.slug %}" class="secondary-gradient text-dark px-4 py-2 rounded-lg font-semibold hover:bg-secondary transition-all text-sm">
+                                        Continue
+                                    </a>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-12">
+                                <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-2">No courses yet</h3>
+                                <p class="text-gray-600 mb-6">Start your learning journey today</p>
+                                <a href="{% url 'courses:course_list' %}" class="primary-gradient text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent transition-all inline-block">
+                                    Browse Courses
+                                </a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                {% if recent_purchases or recent_template_purchases %}
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-2xl font-display font-bold text-dark">Recent Activity</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            {% for purchase in recent_purchases|slice:3 %}
+                            <div class="flex items-center space-x-4 p-3 rounded-lg bg-blue-50 border border-blue-100">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium text-dark">Enrolled in <span class="text-blue-600">{{ purchase.course.title }}</span></p>
+                                    <p class="text-gray-600 text-sm">{{ purchase.created_at|timesince }} ago</p>
+                                </div>
+                                <span class="text-green-600 font-semibold">₦{{ purchase.amount }}</span>
+                            </div>
+                            {% endfor %}
+
+                            {% for purchase in recent_template_purchases|slice:3 %}
+                            <div class="flex items-center space-x-4 p-3 rounded-lg bg-purple-50 border border-purple-100">
+                                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium text-dark">Purchased <span class="text-purple-600">{{ purchase.template.title }}</span></p>
+                                    <p class="text-gray-600 text-sm">{{ purchase.created_at|timesince }} ago</p>
+                                </div>
+                                <span class="text-green-600 font-semibold">₦{{ purchase.amount }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <div class="space-y-8">
+                <!-- My Templates -->
+                {% if template_purchases %}
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-display font-bold text-dark">My Templates</h2>
+                            <a href="{% url 'template:template_list' %}" class="text-primary hover:text-accent font-semibold text-sm">
+                                View all
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            {% for purchase in template_purchases|slice:3 %}
+                            <div class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-primary transition-all">
+                                {% if purchase.template.thumbnail %}
+                                    <img src="{{ purchase.template.thumbnail.url }}" alt="{{ purchase.template.title }}" class="w-12 h-12 rounded-lg object-cover">
+                                {% else %}
+                                    <div class="w-12 h-12 rounded-lg primary-gradient flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                        </svg>
+                                    </div>
+                                {% endif %}
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="font-medium text-dark text-sm truncate">{{ purchase.template.title }}</h4>
+                                    <p class="text-gray-600 text-xs">Purchased {{ purchase.created_at|date:"M d" }}</p>
+                                </div>
+                                <a href="{% url 'template:template_detail' purchase.template.slug %}" class="text-primary hover:text-accent">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h2 class="text-xl font-display font-bold text-dark">Quick Actions</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-3">
+                            <a href="{% url 'courses:course_list' %}" class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-primary hover:bg-primary/5 transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-medium text-dark">Browse Courses</span>
+                            </a>
+                            
+                            <a href="{% url 'template:template_list' %}" class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-purple-500 hover:bg-purple-50 transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-medium text-dark">Explore Templates</span>
+                            </a>
+                            
+                            <a href="{% url 'accounts:profile' %}" class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-green-500 hover:bg-green-50 transition-all">
+                                <div class="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                    </svg>
+                                </div>
+                                <span class="font-medium text-dark">Edit Profile</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Card -->
+                <div class="bg-gradient-to-br from-primary to-accent rounded-2xl p-6 text-white">
+                    <div class="text-center">
+                        <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Need Help?</h3>
+                        <p class="text-white/80 text-sm mb-4">Our support team is here to help you</p>
+                        <a href="mailto:brandsammie43@gmail.com" class="inline-block bg-white text-primary px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-all">
+                            Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

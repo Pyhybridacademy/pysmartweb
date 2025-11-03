@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}All Courses - PySmartAcademy | Web Development Courses{% endblock %}
+{% block meta_description %}Explore our comprehensive collection of web development courses covering Django, Python, TailwindCSS and modern web technologies.{% endblock %}
+
+{% block content %} 
+<div class="primary-gradient text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-5xl font-display font-bold mb-4 animate-fade-in-up">All Courses</h1>
+        <p class="text-xl text-white/80 animate-fade-in-up">Master web development with our expert-led courses</p>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    {% if courses %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for course in courses %}
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover-lift transition-all border border-gray-200 animate-fade-in-up">
+                    {% if course.thumbnail %}
+                        <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-52 object-cover">
+                    {% else %}
+                        <div class="w-full h-52 primary-gradient flex items-center justify-center">
+                            <span class="text-white text-5xl font-display font-bold">{{ course.title|slice:":1" }}</span>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-dark mb-3 font-display">{{ course.title }}</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">{{ course.description|truncatewords:20|safe }}</p>
+                        
+                        <div class="flex items-center justify-between mb-6 pb-6 border-b border-gray-100">
+                            <span class="text-sm text-gray-500 flex items-center gap-2">
+                                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                                </svg>
+                                {{ course.lessons.count }} lessons
+                            </span>
+                            {% if course.is_free %}
+                                <span class="bg-green-100 text-green-800 px-4 py-1.5 rounded-full text-sm font-bold">Free</span>
+                            {% else %}
+                                <span class="text-primary font-bold text-xl">₦{{ course.price }}</span>
+                            {% endif %}
+                        </div>
+                        
+                        <a href="{% url 'courses:course_detail' course.slug %}" class="block w-full secondary-gradient text-dark text-center px-6 py-3 rounded-xl hover:bg-secondary transition-all font-bold shadow-lg">
+                            View Course
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-20">
+            <svg class="w-24 h-24 text-gray-300 mx-auto mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <h2 class="text-3xl font-display font-bold text-dark mb-3">No courses available</h2>
+            <p class="text-gray-600 text-lg">Check back soon for new courses!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,368 @@
+<!-- services/templates/services/templates.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block description %}{{ description }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative primary-gradient pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white animate-fade-in-up">
+            <div class="inline-block mb-6">
+                <span class="bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-6 py-2 text-white text-sm font-semibold">
+                    🎨 PREMIUM TEMPLATES
+                </span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-display font-bold mb-6">
+                Ready-to-Use <span class="text-gradient-light">Templates</span>
+            </h1>
+            <p class="text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+                Professional, fully responsive website templates and components to kickstart your projects and save development time.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Template Categories -->
+<section class="relative bg-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-display font-bold text-dark mb-6">Template Categories</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Choose from our collection of professionally designed templates for various use cases.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Django Templates -->
+            <div class="group bg-white rounded-2xl p-6 border border-gray-200 hover:border-purple-500 transition-all duration-300 hover-lift text-center">
+                <div class="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-dark mb-2">Django Templates</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Complete Django projects with authentication, admin, and database setup.
+                </p>
+                <span class="text-purple-500 font-semibold">From $29</span>
+            </div>
+
+            <!-- React Components -->
+            <div class="group bg-white rounded-2xl p-6 border border-gray-200 hover:border-blue-500 transition-all duration-300 hover-lift text-center">
+                <div class="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-dark mb-2">React Components</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Reusable React components and UI kits for modern web applications.
+                </p>
+                <span class="text-blue-500 font-semibold">From $19</span>
+            </div>
+
+            <!-- E-commerce -->
+            <div class="group bg-white rounded-2xl p-6 border border-gray-200 hover:border-green-500 transition-all duration-300 hover-lift text-center">
+                <div class="w-16 h-16 bg-green-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-dark mb-2">E-commerce</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    Complete online store templates with payment integration and inventory management.
+                </p>
+                <span class="text-green-500 font-semibold">From $79</span>
+            </div>
+
+            <!-- Landing Pages -->
+            <div class="group bg-white rounded-2xl p-6 border border-gray-200 hover:border-orange-500 transition-all duration-300 hover-lift text-center">
+                <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-dark mb-2">Landing Pages</h3>
+                <p class="text-gray-600 text-sm mb-4">
+                    High-converting landing page templates for startups and businesses.
+                </p>
+                <span class="text-orange-500 font-semibold">From $15</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Template Features -->
+<section class="relative bg-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="animate-fade-in-up">
+                <h2 class="text-4xl font-display font-bold text-dark mb-6">Why Choose Our Templates?</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                    Our templates are built with modern technologies and best practices to ensure your project starts on the right foot.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-dark mb-2">Production Ready</h4>
+                            <p class="text-gray-600">All templates are tested and ready for production deployment.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-dark mb-2">Fully Responsive</h4>
+                            <p class="text-gray-600">Perfectly optimized for all devices - desktop, tablet, and mobile.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center mr-4 flex-shrink-0">
+                            <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-dark mb-2">Fast Performance</h4>
+                            <p class="text-gray-600">Optimized for speed and performance with clean, efficient code.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="animate-fade-in-up" style="animation-delay: 0.2s;">
+                <div class="bg-light rounded-3xl p-8">
+                    <h3 class="text-2xl font-display font-bold text-dark mb-6">What's Included</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-200">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="font-medium text-dark">Source Code</span>
+                            </div>
+                            <span class="text-green-500 font-semibold">✓ Included</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-200">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="font-medium text-dark">Documentation</span>
+                            </div>
+                            <span class="text-green-500 font-semibold">✓ Included</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-200">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="font-medium text-dark">Free Updates</span>
+                            </div>
+                            <span class="text-green-500 font-semibold">✓ Included</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-200">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="font-medium text-dark">Support</span>
+                            </div>
+                            <span class="text-green-500 font-semibold">6 Months</span>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-white rounded-2xl border border-gray-200">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="font-medium text-dark">Customization</span>
+                            </div>
+                            <span class="text-green-500 font-semibold">Unlimited</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Template Pricing -->
+<section class="relative bg-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-display font-bold text-dark mb-6">Template Pricing</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Affordable pricing for high-quality templates that save you development time.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Single Template -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 hover-lift text-center">
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Single Template</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-purple-500">$19</span>
+                    <span class="text-gray-500">/template</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Single Template License
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Complete Source Code
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        6 Months Support
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Free Updates
+                    </li>
+                </ul>
+                <a href="{% url 'template:template_list' %}" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 border-2 border-purple-500 text-purple-500 font-semibold rounded-2xl hover:bg-purple-500 hover:text-white transition-all duration-300">
+                    Browse Templates
+                </a>
+            </div>
+            
+            <!-- Template Bundle -->
+            <div class="bg-white rounded-3xl border-2 border-purple-500 p-8 hover-lift relative text-center">
+                <div class="absolute top-0 right-0 bg-purple-500 text-white px-4 py-2 rounded-bl-2xl rounded-tr-2xl text-sm font-semibold">
+                    Best Value
+                </div>
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Template Bundle</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-purple-500">$99</span>
+                    <span class="text-gray-500">/bundle</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        10+ Premium Templates
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        All Source Codes
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        1 Year Premium Support
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Lifetime Updates
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Commercial License
+                    </li>
+                </ul>
+                <a href="{% url 'template:template_list' %}" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 bg-purple-500 text-white font-semibold rounded-2xl hover:scale-105 transition-all duration-300">
+                    Get Bundle
+                </a>
+            </div>
+            
+            <!-- Custom Template -->
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 hover-lift text-center">
+                <h3 class="text-2xl font-display font-bold text-dark mb-4">Custom Template</h3>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-purple-500">$199</span>
+                    <span class="text-gray-500">/project</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Custom Design & Development
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Your Requirements
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Full Source Code
+                    </li>
+                    <li class="flex items-center text-gray-600 justify-center">
+                        <svg class="w-5 h-5 text-purple-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        Lifetime Support & Updates
+                    </li>
+                </ul>
+                <a href="mailto:brandsammie43@gmail.com?subject=Custom Template Request" 
+                   class="w-full inline-flex items-center justify-center px-6 py-3 border-2 border-purple-500 text-purple-500 font-semibold rounded-2xl hover:bg-purple-500 hover:text-white transition-all duration-300">
+                    Request Custom
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="relative primary-gradient py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">
+            Ready to Speed Up Your Development?
+        </h2>
+        <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+            Browse our template collection and start building faster with professional, ready-to-use code.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{% url 'template:template_list' %}" 
+               class="inline-flex items-center px-8 py-4 rounded-2xl bg-white text-primary font-bold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+                Browse All Templates
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+            </a>
+            <a href="mailto:brandsammie43@gmail.com?subject=Template Recommendation" 
+               class="inline-flex items-center px-8 py-4 rounded-2xl bg-transparent border-2 border-white text-white font-bold hover:bg-white hover:text-primary transition-all duration-300 hover:scale-105">
+                Get Template Advice
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
